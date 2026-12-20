@@ -1,0 +1,38 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  --fg: #111920;
+  --bg: #f5f6f8;
+  --card-bg: #fff;
+}
+
+body.dark {
+  color-scheme: dark;
+  --fg: #f5f5f5;
+  --bg: #1e1e1e;
+  --card-bg: #2a2a2a;
+}
+
+body {
+  color: var(--fg);
+  background-color: var(--bg);
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: var(--card-bg);
+  color: var(--fg);
+  cursor: pointer;
+}

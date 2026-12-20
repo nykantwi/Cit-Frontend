@@ -1,0 +1,167 @@
+/* Headeren ligger i sidens normale flow, så indholdet starter under den. */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  background-color: #1f5e47;
+  color: #fff;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.headerStart a,
+.header nav a,
+.header nav .navButton {
+  color: #fff;
+  text-decoration: none;
+}
+
+.header nav .navButton {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.headerStart a:hover,
+.headerStart a[aria-current="page"],
+.header nav a:hover,
+.header nav .navButton:hover,
+.header nav a[aria-current="page"] {
+  text-decoration: underline;
+}
+
+.main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: 12px 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #fff;
+}
+
+.incidentList {
+  list-style: none;
+  padding: 0;
+}
+
+.incidentList li {
+  margin-bottom: 8px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: var(--card-bg);
+}
+
+.incidentList a {
+  color: var(--fg);
+}
+
+.createCase {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 4px;
+  background-color: #1f5e47;
+  color: #fff;
+  text-decoration: none;
+}
+
+.createCase:hover {
+  text-decoration: underline;
+}
+
+.homeIntro {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: clamp(3rem, 24vh, 15rem) 0 2rem;
+  text-align: center;
+}
+
+.homeIntro h2 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.homeActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.homeActions a:not(.createCase) {
+  color: var(--fg);
+}
+
+.detailActions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.detailActions a,
+.detailActions button {
+  padding: 6px 12px;
+  border: 1px solid #888;
+  border-radius: 4px;
+  background-color: var(--card-bg);
+  color: var(--fg);
+  font: inherit;
+  text-decoration: none;
+}
+
+.detailActions a:hover,
+.detailActions button:hover {
+  text-decoration: underline;
+}
+
+.headerStart {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.incidentDetail {
+  max-width: 42rem;
+  margin: clamp(40px, 12vh, 128px) auto 0;
+  padding: clamp(16px, 5vw, 36px);
+  border: 1px solid #888;
+  border-radius: 8px;
+  background-color: var(--card-bg);
+  text-align: center;
+  font-size: 1.125rem;
+  overflow-wrap: anywhere;
+}
+
+.incidentDetail h2 {
+  margin: 0 0 16px;
+  font-size: 1.75rem;
+}
