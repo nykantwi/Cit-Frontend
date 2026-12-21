@@ -1,6 +1,6 @@
-import { Link, NavLink, Outlet, useParams, useNavigate } from 'react-router'
+import { Link, NavLink, Outlet, useLocation, useParams, useNavigate } from 'react-router'
 import { useState, useEffect } from 'react'
-import { fetchFromServer, logout } from './apiFacade.js'
+import { fetchFromServer, loggedIn, logout } from './apiFacade.js'
 import styles from './App.module.css'
 import ThemeToggle from './components/ThemeToggle/ThemeToggle.jsx'
 
@@ -20,20 +20,12 @@ export function IncidentList() {
       .catch(error => setMessage(error.message))
   }, [])
 
-  const navigate = useNavigate()
-
-  function handleLogout() {
-  logout()
-  navigate('/login')
-  }
-
   return (
     <section>
       <h2>Cases</h2>
-      <Link to="new">Opret hændelse</Link>
-       <button type="button" onClick={handleLogout}>Log ud</button>
+      <Link to="new">Create A Case</Link>
       {message && <p role="status">{message}</p>}
-      <ul>
+      <ul className={styles.incidentList}>
         {incidents.map(incident => (
           <li key={incident.id}>
             <Link to={String(incident.id)}>{incident.title}</Link>
@@ -78,20 +70,37 @@ export function IncidentDetails() {
   const { incident } = result
 
   return (
-    <article>
-      <h2>{incident.title}</h2>
-      <p>{incident.description}</p>
-      <p>Status: {incident.status}</p>
-      <p>Alvorlighed: {incident.severity}</p>
-      <Link to={`/incidents/${id}/edit`}>Redigér</Link>
-      <button type="button" onClick={handleDelete}>Slet</button>
+    <>
+      <article className={styles.incidentDetail}>
+        <h2>{incident.title}</h2>
+        <p>{incident.description}</p>
+        <p>Status: {incident.status}</p>
+        <p>Severity: {incident.severity}</p>
+        <p>Reported by: {incident.reportedByName ?? `#${incident.reportedById}`}</p>
+      </article>
+
+      <div className={styles.detailActions}>
+        <Link to={`/incidents/${id}/edit`}>Redigér</Link>
+        <button type="button" onClick={handleDelete}>Slet</button>
+        <Link to="/incidents">Tilbage til oversigten</Link>
+      </div>
       {deleteError && <p role="alert">{deleteError}</p>}
-      <Link to="/incidents">Tilbage til oversigten</Link>
-    </article>
+    </>
   )
 }
 
 export default function App() {
+  const navigate = useNavigate()
+
+  // Login og logout skifter rute, så menuen læser tokenet igen efter navigation.
+  useLocation()
+  const isLoggedIn = loggedIn()
+
+  function handleLogout() {
+    logout()
+    navigate('/login')
+  }
+
 const [theme, setTheme] = useState('light')
 
 const toggleTheme = () => {
@@ -105,11 +114,17 @@ useEffect(() => {
   return (
     <>
       <header className={styles.header}>
-        <h1>Cyber Incident Tracker</h1>
-        <nav>
+        <div className={styles.headerStart}>
+          <h1>Cyber Incident Tracker</h1>
           <NavLink to="/">Forside</NavLink>
+        </div>
+        <nav>
           <NavLink to="/incidents">Cases</NavLink>
-          <NavLink to="/login">Log ind</NavLink>
+          {isLoggedIn ? (
+            <button type="button" className={styles.navButton} onClick={handleLogout}>Log ud</button>
+          ) : (
+            <NavLink to="/login">Log ind</NavLink>
+          )}
           <NavLink to="/register">Opret bruger</NavLink>
         </nav>
         <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
