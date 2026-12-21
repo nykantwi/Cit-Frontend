@@ -53,5 +53,5 @@ jobs:
         run: |
           SSH_USER="jetty"
           APP_NAME="cit"
-          REMOTE_PATH="/home/jetty/deployment/site/$APP_NAME/"
+          REMOTE_PATH="/opt/cit/site/$APP_NAME/"
           rsync -avz --delete -e "ssh -o StrictHostKeyChecking=yes" ./dist/ "$SSH_USER@$DO_DROPLET_IP:$REMOTE_PATH"
