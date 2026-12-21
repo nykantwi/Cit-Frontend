@@ -1,5 +1,7 @@
 // CIT bruger /api/v1/auth som baseadresse.
-const BASE_URL = 'http://localhost:7070/api/v1/auth'
+// Afvigelse fra klasseøvelsen: Vite vælger API-adressen ved build til DigitalOcean.
+const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:7070'
+const BASE_URL = `${API_URL}/api/v1/auth`
 const TOKEN_KEY = 'jwtToken'
 
 function saveJwtToken(jwt) {
@@ -29,7 +31,7 @@ export async function fetchFromServer(path, { method = 'GET', body } = {}) {
   options.body = JSON.stringify(body)
 }
 
-const response = await fetch(`http://localhost:7070${path}`, options)
+const response = await fetch(`${API_URL}${path}`, options)
 
   if (!response.ok) {
   const error = await response.json().catch(() => null)
