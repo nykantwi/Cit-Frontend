@@ -52,10 +52,10 @@ export default function CreateIncident() {
       <label>
         Severity
         <select name="severity" value={incident.severity} onChange={handleChange}>
-          <option value="LOW">Lav</option>
-          <option value="MEDIUM">Mellem</option>
-          <option value="HIGH">Høj</option>
-          <option value="CRITICAL">Kritisk</option>
+          <option value="LOW">Low</option>
+          <option value="MEDIUM">Medium</option>
+          <option value="HIGH">High</option>
+          <option value="CRITICAL">Critical</option>
         </select>
       </label>
 

@@ -76,7 +76,7 @@ export function IncidentDetails() {
         <p>{incident.description}</p>
         <p>Status: {incident.status}</p>
         <p>Severity: {incident.severity}</p>
-        <p>Reported by: {incident.reportedByName ?? `#${incident.reportedById}`}</p>
+        <p>Reported by: {incident.reportedByEmail ?? incident.reportedByName ?? `#${incident.reportedById}`}</p>
       </article>
 
       <div className={styles.detailActions}>
