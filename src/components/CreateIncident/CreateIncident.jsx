@@ -24,7 +24,7 @@ export default function CreateIncident() {
     setError('')
     setSaving(true)
 
-    fetchFromServer('/api/v1/incidents', {
+    fetchFromServer('/incidents', {
       method: 'POST',
       body: incident,
     })

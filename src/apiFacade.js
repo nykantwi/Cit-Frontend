@@ -1,7 +1,5 @@
 // CIT bruger /api/v1/auth som baseadresse.
-// Afvigelse fra klasseøvelsen: Vite vælger API-adressen ved build til DigitalOcean.
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:7070'
-const BASE_URL = `${API_URL}/api/v1/auth`
+const BASE_URL = import.meta.env.VITE_API_URL
 const TOKEN_KEY = 'jwtToken'
 
 function saveJwtToken(jwt) {
@@ -31,7 +29,7 @@ export async function fetchFromServer(path, { method = 'GET', body } = {}) {
   options.body = JSON.stringify(body)
 }
 
-const response = await fetch(`${API_URL}${path}`, options)
+const response = await fetch(`${BASE_URL}${path}`, options)
 
   if (!response.ok) {
   const error = await response.json().catch(() => null)
@@ -44,7 +42,7 @@ const response = await fetch(`${API_URL}${path}`, options)
 }
 
 export async function login(credentials) {
-  const response = await fetch(`${BASE_URL}/login`, {
+  const response = await fetch(`${BASE_URL}/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(credentials),
@@ -77,7 +75,7 @@ export function loggedIn() {
 }
 
 export async function register(credentials) {
-  const response = await fetch(`${BASE_URL}/register`, {
+  const response = await fetch(`${BASE_URL}/auth/register`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(credentials),

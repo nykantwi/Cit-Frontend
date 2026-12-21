@@ -12,7 +12,7 @@ export function IncidentList() {
   const [message, setMessage] = useState('Henter hændelser…')
 
   useEffect(() => {
-    fetchFromServer('/api/v1/incidents')
+    fetchFromServer('/incidents')
       .then(data => {
         setIncidents(data)
         setMessage(data.length === 0 ? 'Der er ingen hændelser endnu.' : '')
@@ -48,13 +48,13 @@ export function IncidentDetails() {
 
   setDeleteError('')
 
-  fetchFromServer(`/api/v1/incidents/${id}`, { method: 'DELETE' })
+  fetchFromServer(`/incidents/${id}`, { method: 'DELETE' })
     .then(() => navigate('/incidents'))
     .catch(error => setDeleteError(error.message))
 }
 
   useEffect(() => {
-    fetchFromServer(`/api/v1/incidents/${id}`)
+    fetchFromServer(`/incidents/${id}`)
       .then(data => setResult({ id, incident: data }))
       .catch(error => setResult({ id, error: error.message }))
   }, [id])

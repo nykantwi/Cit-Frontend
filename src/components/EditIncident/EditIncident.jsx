@@ -9,7 +9,7 @@ export default function EditIncident() {
   const [incident, setIncident] = useState(null)
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
-  const path = `/api/v1/incidents/${id}`
+  const path = `/incidents/${id}`
 
   useEffect(() => {
     fetchFromServer(path)

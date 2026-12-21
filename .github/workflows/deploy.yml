@@ -1,0 +1,57 @@
+name: Deploy Frontend to DigitalOcean
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frontend-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the React project
+        run: npm run build
+
+      - name: Set up SSH agent
+        uses: webfactory/ssh-agent@v0.10.0
+        with:
+          ssh-private-key: ${{ secrets.DO_SSH_KEY }}
+
+      - name: Set up server host key
+        env:
+          DO_SSH_KNOWN_HOSTS: ${{ secrets.DO_SSH_KNOWN_HOSTS }}
+        run: |
+          # Guidens produktionsvariant kræver, at serverens SSH-nøgle er verificeret.
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DO_SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Sync files to DigitalOcean Droplet using rsync
+        env:
+          DO_DROPLET_IP: ${{ secrets.DO_DROPLET_IP }}
+        run: |
+          SSH_USER="jetty"
+          APP_NAME="cit"
+          REMOTE_PATH="/home/jetty/deployment/site/$APP_NAME/"
+          rsync -avz --delete -e "ssh -o StrictHostKeyChecking=yes" ./dist/ "$SSH_USER@$DO_DROPLET_IP:$REMOTE_PATH"
