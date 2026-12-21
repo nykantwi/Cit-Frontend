@@ -29,7 +29,7 @@ export function IncidentList() {
 
   return (
     <section>
-      <h2>Hændelser</h2>
+      <h2>Cases</h2>
       <Link to="new">Opret hændelse</Link>
        <button type="button" onClick={handleLogout}>Log ud</button>
       {message && <p role="status">{message}</p>}
@@ -108,7 +108,7 @@ useEffect(() => {
         <h1>Cyber Incident Tracker</h1>
         <nav>
           <NavLink to="/">Forside</NavLink>
-          <NavLink to="/incidents">Hændelser</NavLink>
+          <NavLink to="/incidents">Cases</NavLink>
           <NavLink to="/login">Log ind</NavLink>
           <NavLink to="/register">Opret bruger</NavLink>
         </nav>
